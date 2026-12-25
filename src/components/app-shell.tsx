@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { AppRoute } from "../common/routes/app-route";
 import { AuthGuard } from "./auth/auth-guard";
+import { NotificationBell } from "./notifications/notification-bell";
 import { Sidebar } from "./sidebar";
 
 const AUTH_ONLY_ROUTES: string[] = [AppRoute.login, AppRoute.signup];
@@ -23,6 +24,7 @@ export function AppShell({ children }: AppShellProps) {
   return (
     <SideNavProvider persistCollapsed>
       <SideNavLayout sidebar={<Sidebar />}>
+        <NotificationBell />
         <AuthGuard>{children}</AuthGuard>
       </SideNavLayout>
     </SideNavProvider>
