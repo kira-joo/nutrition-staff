@@ -6,6 +6,7 @@ import { attachClientProfile } from "src/server/clients/attach-client-profile";
 import { consultationRequestRepository } from "src/server/consultation-requests/consultation-requests.repository";
 import { CreateConsultationRequestDto } from "src/server/consultation-requests/dto/create-consultation-request.dto";
 import { checkRateLimit } from "src/server/core/rate-limit/simple-rate-limiter";
+import { notifyStaffOfConsultationRequest } from "src/server/notifications/notify-staff";
 
 const MIN_SUBMIT_TIME_MS = 2000;
 const RATE_LIMIT = { maxRequests: 5, windowMs: 60 * 60 * 1000 };
@@ -107,7 +108,7 @@ export async function createConsultationRequest(
   }
 
   if (userId) {
-    await consultationRequestRepository.save({
+    const request = await consultationRequestRepository.save({
       name: body.name,
       phone: body.phone,
       email: body.email,
@@ -118,6 +119,7 @@ export async function createConsultationRequest(
       clientProfileId,
       ip,
     });
+    await notifyStaffOfConsultationRequest(request);
   }
 
   return { success: true };

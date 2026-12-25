@@ -68,6 +68,7 @@ export const AppRoute = {
   calculators: "/calculators",
   consultationRequests: "/consultation-requests",
   consultationRequestDetails: "/consultation-requests/[id]",
+  notifications: "/notifications",
   books: "/books",
   bookCreate: "/books/create",
   bookDetails: "/books/[id]",
