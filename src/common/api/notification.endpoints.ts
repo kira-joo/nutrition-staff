@@ -7,7 +7,7 @@ import {
 import type { StaffNotification } from "src/common/interfaces/staff-notification.interface";
 
 export const getNotificationsEndpoint: Endpoint<{
-  query: PaginationQuery & { unread?: "true" };
+  query: PaginationQuery & { unread?: "true" } & Record<string, unknown>;
   returnType: PaginatedResponse<StaffNotification>;
 }> = { url: "/notifications", methodType: MethodType.GET };
 

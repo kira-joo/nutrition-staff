@@ -1,5 +1,6 @@
 import { createConsultationRequest } from "src/server/consultation-requests/create-consultation-request";
 import { CreateConsultationRequestDto } from "src/server/consultation-requests/dto/create-consultation-request.dto";
+import { resolveVisitorIp } from "src/server/consultation-requests/resolve-visitor-ip";
 import { createPostRoute } from "src/server/core/route-factories";
 
 export const dynamic = "force-dynamic";
@@ -24,9 +25,5 @@ export const dynamic = "force-dynamic";
 export const POST = createPostRoute({
   body: CreateConsultationRequestDto,
   auth: false,
-  handler: async ({ body, request }) => {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
-    return createConsultationRequest(body, ip);
-  },
+  handler: async ({ body, request }) => createConsultationRequest(body, resolveVisitorIp(request)),
 });
